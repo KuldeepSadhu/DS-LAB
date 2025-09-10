@@ -30,6 +30,36 @@ struct node* newNode = (struct node*)malloc(sizeof(struct node));
             temp->link=newNode;
         }
     }
+
+    void deleteAtlast() {
+    struct node *temp = first;
+    struct node *prev = NULL;
+
+    // If list is empty
+    if (first == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    // If only one node exists
+    if (temp->link == NULL) {
+        printf("Successfully deleted last node: %d\n", temp->data);
+        free(first);
+        first = NULL;
+        return;
+    }
+
+    // Traverse to the last node
+    while (temp->link != NULL) {
+        prev = temp;
+        temp = temp->link;
+    }
+
+    // Delete the last node
+    printf("Successfully deleted last node: %d\n", temp->data);
+    prev->link = NULL;
+    free(temp);
+}
     void insertNewNode (int data){
         struct node * newNode=createNode(data);
         struct node * temp = first;
@@ -53,22 +83,25 @@ struct node* newNode = (struct node*)malloc(sizeof(struct node));
         }
     }
     int main(){
-        printf("Enter size of Linked List");
-        int n;
-        scanf("%d",&n);
+        // printf("Enter size of Linked List");
+        int n=4;
+        // scanf("%d",&n);
         for(int i=0;i<n;i++){
             int data;
             printf("%d th node value ",i+1);
             scanf("%d",&data);
             insertAtLast(data);
         }
+       
+        deleteAtlast();
+        // printf("Enter value of node to be insert :");
+        // scanf("%d",&new);
+        // insertNewNode(new);
         printList();
-        int new;
+       
 
-        printf("Enter value of node to be insert :");
-        scanf("%d",&new);
-        insertNewNode(new);
-        printList();
+
+
 
         return 0;
     }
